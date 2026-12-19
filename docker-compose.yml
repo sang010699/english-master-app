@@ -1,0 +1,18 @@
+# PostgreSQL thật cho môi trường phát triển (tùy chọn – mặc định server dùng PostgreSQL nhúng, không cần Docker).
+# Chạy:  docker compose up -d
+# Rồi thêm vào server/.env:
+#   DATABASE_URL=postgresql://em:em_password@localhost:5432/englishmaster
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: em
+      POSTGRES_PASSWORD: em_password
+      POSTGRES_DB: englishmaster
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

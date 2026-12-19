@@ -1,0 +1,17 @@
+# Cấu hình triển khai cho Render (https://render.com): New → Blueprint → chọn repo này.
+services:
+  - type: web
+    name: english-master
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALLOW_TYPED_SPEAKING
+        value: "false"
+      - key: DATABASE_URL
+        sync: false   # Render sẽ hỏi bạn dán chuỗi kết nối Supabase
